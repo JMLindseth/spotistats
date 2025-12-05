@@ -5,9 +5,9 @@ from utils.graph import bar_graph
 def albums_bar_graph(albums_dict):
     top_album_threshold = 3
     top_artists = dict_with_values_above_x(albums_dict, top_album_threshold)
-    title = f"Albums with > {top_album_threshold} songs"
-    filename = "top_albums.png"
-    extra_text = f"Unique albums: {len(albums_dict)}"
+    title = f"Album med > {top_album_threshold} sanger"
+    filename = "topp_album.png"
+    extra_text = f"Unike album: {len(albums_dict)}"
 
     bar_graph(top_artists, title, filename, extra_text)
 
@@ -46,4 +46,3 @@ def album_stats(sp, playlist_id):
     sorted_album_ranks = sort_dict_desc(album_ranks)
 
     albums_bar_graph(sorted_album_ranks)
-
