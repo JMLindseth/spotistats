@@ -17,12 +17,12 @@ def album_ranking(albums):
 
     for album in albums:
         album_name = album['name']
-        # album_name_and_artist = album_name + "(" + album['artists'][0]['name'] + ")"
+        album_name_and_artist = album_name + " (" + album['artists'][0]['name'] + ")"
 
-        if album_name in album_dict:
-            album_dict[album_name] += 1
+        if album_name_and_artist in album_dict:
+            album_dict[album_name_and_artist] += 1
         else:
-            album_dict[album_name] = 1
+            album_dict[album_name_and_artist] = 1
 
     return album_dict
 
