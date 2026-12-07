@@ -1,5 +1,6 @@
 from utils.dict_utils import dict_with_values_above_x, sort_dict_desc
 from utils.graph import bar_graph
+from utils.json_utils import write_json
 
 
 def all_artist_ids(artists):
@@ -42,22 +43,21 @@ def artists_in_playlist(songs):
     return artists
 
 
-def artist_bar_graph(artists_dict):
+def artist_bar_graph(artists_dict, out_dir):
     top_artist_threshold = 3
     top_artists = dict_with_values_above_x(artists_dict, top_artist_threshold)
     title = f"Artister med > {top_artist_threshold} sanger"
     filename = "topp_artister.png"
     extra_text = f"Unike artister: {len(artists_dict)}"
 
-    bar_graph(top_artists, title, filename, extra_text)
+    bar_graph(top_artists, title, filename, extra_text, out_dir)
 
 
-def artist_stats(sp, playlist_id):
-    songs = sp.playlist(playlist_id)
-
+def artist_stats(songs, out_dir):
     artists = artists_in_playlist(songs)
 
     artist_name_dict = artist_names(artists)
     sorted_artist_dict = sort_dict_desc(artist_name_dict)
 
-    artist_bar_graph(sorted_artist_dict)
+    write_json(out_dir / "artister.json", sorted_artist_dict)
+    artist_bar_graph(sorted_artist_dict, out_dir)

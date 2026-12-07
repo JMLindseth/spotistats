@@ -1,24 +1,17 @@
 from artists import artists_in_playlist, unique_artist_ids, all_artist_ids
 from utils.dict_utils import sort_dict_desc
-from pathlib import Path
 from utils.graph import bar_graph
-import json
+from utils.json_utils import write_json
 
 
-def write_genres(genre_dict_list):
-    Path("../out").mkdir(parents=True, exist_ok=True)
-    with open('../out/sjangre.json', 'w') as convert_file:
-        convert_file.write(json.dumps(genre_dict_list, indent=2, ensure_ascii=False))
-
-
-def save_genres(total_genres, unique_artist_genres):
+def save_genres(total_genres, unique_artist_genres, out_dir):
     sorted_genres_all = sort_dict_desc(total_genres)
     sorted_genres_unique = sort_dict_desc(unique_artist_genres)
 
     sorted_genres_all = {"navn": "Alle artister", **sorted_genres_all}
     sorted_genres_unique = {"navn": "Unike artister", **sorted_genres_unique}
 
-    write_genres([sorted_genres_all, sorted_genres_unique])
+    write_json(out_dir / "sjangre.json", [sorted_genres_all, sorted_genres_unique])
 
 
 def genres_for_artist(sp, artist_id):
@@ -44,9 +37,7 @@ def genres_from_artist_list(sp, artists):
     return genre_dict
 
 
-def genres(sp, playlist_id):
-    songs = sp.playlist(playlist_id)
-
+def genres(sp, songs, out_dir):
     artists = artists_in_playlist(songs)
     len(artists)
 
@@ -60,21 +51,21 @@ def genres(sp, playlist_id):
     genres_for_all_artists = genres_from_artist_list(sp, all_artists)
     genres_for_unique_artists = genres_from_artist_list(sp, unique_artists)
 
-    save_genres(genres_for_all_artists, genres_for_unique_artists)
+    save_genres(genres_for_all_artists, genres_for_unique_artists, out_dir)
 
     return genres_for_all_artists, genres_for_unique_artists
 
-def graph_genres(genres_dict, extra_text, filename):
+def graph_genres(genres_dict, extra_text, filename, out_dir):
     sorted_desc = sort_dict_desc(genres_dict)
     top_10 = dict(list(sorted_desc.items())[0:10])
-    bar_graph(top_10, "Topp 10 sjangre for unike artister", filename, extra_text)
+    bar_graph(top_10, "Topp 10 sjangre for unike artister", filename, extra_text, out_dir)
 
 
-def genre_stats(sp, playlist_id):
-    all_artist_genres, unique_artis_genres = genres(sp, playlist_id)
+def genre_stats(sp, songs, out_dir):
+    all_artist_genres, unique_artis_genres = genres(sp, songs, out_dir)
 
     extra_text_unique = "For hver unike artist, finn alle sjangre og tell antall forekomster."
     extra_text_all = "For hver låt, finn alle sjangre til tilhørende artist og tell antall forekomster."
 
-    graph_genres(unique_artis_genres, extra_text_unique, "unike_sjangre.png")
-    graph_genres(all_artist_genres, extra_text_all, "alle_sjangre.png")
+    graph_genres(unique_artis_genres, extra_text_unique, "unike_sjangre.png", out_dir)
+    graph_genres(all_artist_genres, extra_text_all, "alle_sjangre.png", out_dir)

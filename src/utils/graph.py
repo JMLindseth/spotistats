@@ -1,10 +1,9 @@
 import matplotlib.pyplot as plt
-from pathlib import Path
 
 
-def save_graph_file(filename):
-    Path("../out").mkdir(parents=True, exist_ok=True)
-    plt.savefig("../out/" + filename, dpi=500)
+def save_graph_file(filename, out_dir):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    plt.savefig(out_dir / filename, dpi=500)
 
 
 def annotate_with_number_of_songs(names, num_songs):
@@ -16,7 +15,7 @@ def annotate_with_number_of_songs(names, num_songs):
                      ha='center')
 
 
-def bar_graph(dictionary, title, filename, extra_text):
+def bar_graph(dictionary, title, filename, extra_text, out_dir):
     fig = plt.figure()
     ax = fig.add_subplot(211)
     names = dictionary.keys()
@@ -28,4 +27,5 @@ def bar_graph(dictionary, title, filename, extra_text):
 
     annotate_with_number_of_songs(names, num_songs)
 
-    save_graph_file(filename)
+    save_graph_file(filename, out_dir)
+    plt.close(fig)
